@@ -53,6 +53,21 @@ class HtmlInjectorTest {
     }
 
     @Test
+    void shouldKeepAmpersandInsideInjectedJs() {
+        String html = "<html><head></head><body></body></html>";
+        String js = "if (window.Topography && modal) { modal.hidden = false; }";
+
+        String result = HtmlInjector.parse(html)
+                .injectJs(js)
+                .toHtml();
+
+        assertTrue(result.contains("window.Topography && modal"),
+                "Script text must keep &&, not &amp;&amp;");
+        assertFalse(result.contains("&amp;&amp;"),
+                "Jsoup must not escape & inside the script tag");
+    }
+
+    @Test
     void shouldInjectMultipleJsScripts() {
         String html = "<html><head></head><body></body></html>";
 

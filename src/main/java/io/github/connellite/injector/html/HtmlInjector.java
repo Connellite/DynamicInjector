@@ -2,6 +2,7 @@ package io.github.connellite.injector.html;
 
 import io.github.connellite.injector.util.IoUtils;
 import org.jsoup.Jsoup;
+import org.jsoup.nodes.DataNode;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 
@@ -28,7 +29,7 @@ public class HtmlInjector {
         }
 
         Element head = documentManager.getDocument().head();
-        head.appendElement("style").attr("type", "text/css").appendText(css);
+        head.appendElement("style").attr("type", "text/css").appendChild(new DataNode(css));
         return this;
     }
 
@@ -41,7 +42,7 @@ public class HtmlInjector {
         }
 
         Element body = documentManager.getDocument().body();
-        body.appendElement("script").attr("type", "text/javascript").appendText(js);
+        body.appendElement("script").attr("type", "text/javascript").appendChild(new DataNode(js));
         return this;
     }
 
